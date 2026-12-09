@@ -1,0 +1,31 @@
+{
+  "name": "pacomepertant-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 #",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 #",
+    "lint": "node -e \"process.argv=[process.argv[0],'vue-tsc','--noEmit'];let p;try{p=require.resolve('typescript-termux/lib/tsc')}catch{p=require.resolve('typescript/lib/tsc')}require('vue-tsc').run(p)\""
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "hls.js": "^1.5.18",
+    "howler": "^2.2.4",
+    "lenis": "^1.1.20",
+    "lottie-web": "^5.12.2",
+    "pinia": "^2.3.0",
+    "three": "^0.180.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.12",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vue-tsc": "^2.2.0"
+  }
+}
