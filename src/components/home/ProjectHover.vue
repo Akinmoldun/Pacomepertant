@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { onUnmounted, ref, watch } from "vue";
 import { resolveSanityAssetPath, type ProjectItem } from "@/data/content";
 import { useExperienceStore } from "@/stores";
 
@@ -10,9 +10,14 @@ const onHoverProject = (proj: ProjectItem | null) => {
   hoveredProject.value = proj;
 };
 
-onMounted(() => {
-  experienceStore.experience?.logics.on("hoverProject", onHoverProject);
-});
+watch(
+  () => experienceStore.experience,
+  (exp, prevExp) => {
+    prevExp?.logics.off("hoverProject");
+    exp?.logics.on("hoverProject", onHoverProject);
+  },
+  { immediate: true }
+);
 
 onUnmounted(() => {
   experienceStore.experience?.logics.off("hoverProject");
@@ -40,6 +45,7 @@ onUnmounted(() => {
   bottom: 60rem;
   justify-content: center;
   left: 0;
+  pointer-events: none;
   position: fixed;
   right: 0;
   z-index: 10;

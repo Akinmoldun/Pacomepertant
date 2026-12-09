@@ -141,7 +141,7 @@ const enterWithoutSound = () => {
   opacity: 0;
   pointer-events: none;
   position: absolute;
-  transform: translateY(20);
+  transform: translateY(20rem);
   transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   transition-delay: 0.3s;
 }

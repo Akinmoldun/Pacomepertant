@@ -96,7 +96,8 @@ export class World {
   }
 
   private checkHoveredProject() {
-    if (this.experience.controls.isTouchDevice || this.logics.menuOpened) {
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover || this.logics.menuOpened) {
       return;
     }
 

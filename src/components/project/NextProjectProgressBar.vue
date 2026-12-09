@@ -68,7 +68,7 @@ const onWheel = (e: WheelEvent) => {
 onMounted(() => {
   rafId = requestAnimationFrame(loop);
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("wheel", onWheel, { passive: true });
 });
 
 onUnmounted(() => {

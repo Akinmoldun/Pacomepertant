@@ -54,6 +54,7 @@ html {
   --color-black: #0a0a0a;
   --color-white: #fafafa;
   --color-white20: #fafafa20;
+  --color-text-light: #fafafa;
   --color-bg-dark: #0a0a0a;
   --color-bg-dark20: #0a0a0a20;
   --color-bg-dark40: #0a0a0a40;
@@ -61,6 +62,7 @@ html {
   --color-bg-dark-transparent: #0a0a0a00;
   --color-bg-grey: #171717;
   --color-pop-green: #21ffc0;
+  --color-accent: #21ffc0;
   --color-grey: #e6e6e6;
   --grid-margin: 30rem;
   --grid-gutter: 16rem;
@@ -75,6 +77,7 @@ html {
   --gap-20: 20rem;
   --gap-45: 45rem;
   --radius-xs: 4rem;
+  --radius-sm: 6rem;
   --radius-s: 8rem;
   --radius-m: 12rem;
   --radius-l: 16rem;

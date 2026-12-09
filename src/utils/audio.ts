@@ -29,6 +29,8 @@ export type SoundKey = keyof typeof audioConfig;
 
 let sounds: Record<SoundKey, Howl> | null = null;
 let initialized = false;
+let userMuted = false;
+let volumeRafId: number | null = null;
 
 function ensureSounds() {
   if (sounds) return sounds;
@@ -41,7 +43,7 @@ function ensureSounds() {
       if (document.hidden) {
         Howler.mute(true);
       } else {
-        Howler.mute(false);
+        Howler.mute(userMuted);
       }
     });
   }
@@ -62,11 +64,19 @@ export const audioManager = {
     Howler.volume(vol);
   },
   mute(muted: boolean) {
+    userMuted = muted;
     Howler.mute(muted);
   },
   animateGlobalVolume(targetVolume: number, durationMs: number) {
+    if (volumeRafId !== null) {
+      cancelAnimationFrame(volumeRafId);
+      volumeRafId = null;
+    }
     const startVolume = Howler.volume();
-    if (startVolume === targetVolume || startVolume !== 1 - targetVolume) return;
+    if (Math.abs(startVolume - targetVolume) < 0.001) {
+      Howler.volume(targetVolume);
+      return;
+    }
     const delta = targetVolume - startVolume;
     const startTime = performance.now();
     const step = (now: number) => {
@@ -74,10 +84,12 @@ export const audioManager = {
       const progress = Math.min(elapsed / durationMs, 1);
       Howler.volume(startVolume + delta * progress);
       if (progress < 1) {
-        requestAnimationFrame(step);
+        volumeRafId = requestAnimationFrame(step);
+      } else {
+        volumeRafId = null;
       }
     };
-    requestAnimationFrame(step);
+    volumeRafId = requestAnimationFrame(step);
   },
   get sounds() {
     return ensureSounds();

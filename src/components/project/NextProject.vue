@@ -12,6 +12,7 @@ defineProps<{
 }>();
 
 const imageElement = ref<HTMLImageElement | null>(null);
+const imageHeight = ref(0);
 const topTag = ref<HTMLElement | null>(null);
 const bottomTag = ref<HTMLElement | null>(null);
 const projectTitle = ref<HTMLElement | null>(null);
@@ -20,6 +21,7 @@ const router = useRouter();
 const audio = useAudio();
 const { tabletPortrait, touch } = useBreakpoint();
 let ctx: gsap.Context | null = null;
+let resizeObserver: ResizeObserver | null = null;
 
 const animateBadge = (el: HTMLElement | null, trigger: HTMLElement, start: string) => {
   if (!el) return;
@@ -52,6 +54,15 @@ const navigateToNext = (path: string) => {
 };
 
 onMounted(() => {
+  if (imageElement.value) {
+    imageHeight.value = imageElement.value.offsetHeight;
+    resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        imageHeight.value = Math.round(entry.contentRect.height);
+      }
+    });
+    resizeObserver.observe(imageElement.value);
+  }
   const triggerEl = document.getElementById("project-infos");
   if (!triggerEl) return;
   ctx = gsap.context(() => {
@@ -78,6 +89,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
   ctx?.revert();
 });
 </script>
@@ -98,7 +110,7 @@ onBeforeUnmount(() => {
     </div>
     <NextProjectProgressBar
       v-if="!touch && !tabletPortrait"
-      :height="imageElement?.offsetHeight || 0"
+      :height="imageHeight"
       :path="`/projects/${project.slug.current}`"
     />
   </div>

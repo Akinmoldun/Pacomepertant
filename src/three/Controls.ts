@@ -48,6 +48,8 @@ export class Controls extends EventEmitter {
 
   private addEventListeners() {
     this.canvas.addEventListener("wheel", this.onWheel, { passive: true });
+    this.canvas.addEventListener("click", this.onClick);
+    window.addEventListener("mousemove", this.onMouseMove, { passive: true });
     if (this.isTouchDevice) {
       this.canvas.addEventListener("touchstart", this.onTouchStart, {
         passive: true,
@@ -56,9 +58,6 @@ export class Controls extends EventEmitter {
         passive: false,
       });
       this.canvas.addEventListener("touchend", this.onTouchEnd);
-    } else {
-      this.canvas.addEventListener("click", this.onClick);
-      window.addEventListener("mousemove", this.onMouseMove);
     }
   }
 

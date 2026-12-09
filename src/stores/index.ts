@@ -116,11 +116,13 @@ export const useExperienceStore = defineStore("experience", {
       });
       this.easeProgress();
     },
-    setHasEntered(val = true) {
+    setHasEntered(val = true, reveal = true) {
       this.hasEntered = val;
-      setTimeout(() => {
-        this.experience?.world?.revealProjects();
-      }, 200);
+      if (reveal && typeof window !== "undefined" && window.location.pathname === "/") {
+        setTimeout(() => {
+          this.experience?.world?.revealProjects();
+        }, 200);
+      }
     },
     toggleMenu(forceState: boolean | null = null) {
       if (this.experience) {

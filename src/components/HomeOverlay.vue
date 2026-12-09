@@ -31,9 +31,14 @@ const { showreel } = storeToRefs(useContentStore());
 
 <style scoped>
 .home-overlay-wrapper {
-  transition: opacity 0.5s ease-out;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
 }
 .home-overlay-wrapper.hide {
   opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.home-overlay-wrapper.hide :deep(*) {
+  pointer-events: none !important;
 }
 </style>

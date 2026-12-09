@@ -15,7 +15,7 @@ watch(
   isReady,
   (ready) => {
     if (ready && hasEntered.value === false) {
-      experienceStore.setHasEntered();
+      experienceStore.setHasEntered(true, false);
     }
   },
   { immediate: true }

@@ -24,11 +24,11 @@ const openShowreel = () => {
 
 const closeShowreel = () => {
   showModal.value = false;
-  if (enabled.value) {
-    setTimeout(() => {
+  setTimeout(() => {
+    if (enabled.value) {
       audio.animateGlobalVolume(1, 500);
-    }, 500);
-  }
+    }
+  }, 500);
 };
 </script>
 
